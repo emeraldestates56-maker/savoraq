@@ -227,11 +227,37 @@
 }
 I’m
     function directDownload(kind){
-      const value = $('mediaUrl').value.trim();
-      if(!value){$('feedback').textContent='Pehle media URL paste karein.';return;}
-      let u;try{u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw 0;}catch(e){$('feedback').textContent='Valid https:// URL enter karein.';return;}
-      $('feedback').textContent='A direct file URL may download only if the host allows it and the file is authorized. This browser demo cannot guarantee cross-site downloads. Social post URLs are not direct media-file URLs.';
-    }
+  const formats = window.savoraqFormats || [];
+
+  if(!formats.length){
+    $('feedback').textContent = 'Pehle TikTok link paste karke Check Link dabayein.';
+    return;
+  }
+
+  let selected;
+
+  if(kind === 'mp3' || kind === 'audio'){
+    selected = formats.find(f => f.kind === 'audio');
+  } else {
+    selected = formats.find(f => f.kind === 'video');
+  }
+
+  if(!selected || !selected.download_url){
+    $('feedback').textContent = 'Ye download format available nahi hai.';
+    return;
+  }
+
+  const link = document.createElement('a');
+  link.href = selected.download_url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.download = '';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  $('feedback').textContent = 'Your download is opening. If it does not start, use the opened page to download.';
+}
     function showAdInfo(){
       showModal('Rewarded ads','The HD button is shown as a design placeholder. To unlock HD after an ad, Savoraq needs an approved rewarded-ad provider, server-side ad verification, and a connected HD processing service. Do not treat a button click as a completed ad view.');
     }
