@@ -182,15 +182,50 @@
       $('tool').classList.add('hidden');$('choices').classList.remove('hidden');
       $('choices').scrollIntoView({behavior:'smooth',block:'center'});
     }
-    function checkLink(){
-      const value = $('mediaUrl').value.trim();
-      if(!value){$('feedback').textContent='Please paste a URL first.';return;}
-      try{
-        const u = new URL(value);
-        if(!['http:','https:'].includes(u.protocol)) throw new Error();
-      }catch(e){$('feedback').textContent='Please enter a valid URL beginning with https://';return;}
-      $('feedback').textContent='Link received. This static GitHub Pages version cannot fetch or extract TikTok/Instagram media. Connect a permitted backend/API before enabling social-link downloads.';
+    async function checkLink(){
+  const value = $('mediaUrl').value.trim();
+
+  if(!value){
+    $('feedback').textContent = 'Please paste a URL first.';
+    return;
+  }
+
+  if(!/^https:\/\/(www\.|m\.|vm\.|vt\.)?tiktok\.com\//i.test(value)){
+    $('feedback').textContent = 'Please enter a valid public TikTok link.';
+    return;
+  }
+
+  $('feedback').textContent = 'Processing your TikTok link...';
+
+  try {
+    const response = await fetch('https://savoraq-api.emeraldestates56.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: value })
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.message || data.error || 'Unable to process this video.');
     }
+
+    if(!Array.isArray(data.formats) || data.formats.length === 0){
+      throw new Error('No downloadable formats were returned.');
+    }
+
+    window.savoraqFormats = data.formats;
+
+    $('feedback').textContent =
+      'Video found: ' + (data.title || 'TikTok video') +
+      '. Available formats: ' +
+      data.formats.map(f => f.label).join(', ');
+
+  } catch(error) {
+    $('feedback').textContent = error.message || 'Something went wrong. Please try again.';
+  }
+}
+I’m
     function directDownload(kind){
       const value = $('mediaUrl').value.trim();
       if(!value){$('feedback').textContent='Pehle media URL paste karein.';return;}
