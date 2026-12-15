@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b25">
+  <meta name="description" content="Savoraq helps you organize and save media you own or have permission to download. A colorful, mobile-friendly media toolkit.">
+  <title>SAVORAQ — Your Media, Your Way</title>
+  <style>
+    :root{--bg:#0c0919;--panel:#17112b;--panel2:#21183b;--text:#fff;--muted:#b9b1ce;--pink:#ff4fa3;--cyan:#39e6e0;--violet:#9270ff;--yellow:#ffd66b;--line:rgba(255,255,255,.12);--shadow:0 24px 70px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(146,112,255,.22),transparent 35%),radial-gradient(ellipse at 90% 15%,rgba(255,79,163,.17),transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#38205f,#100b25 65%);animation:fadeAway .8s ease 3.8s forwards;pointer-events:none}
+    .welcome-inner{text-align:center;animation:pop .9s cubic-bezier(.2,.9,.2,1) both;padding:24px}
+    .welcome-kicker{color:#fff;font-size:clamp(1rem,3vw,1.35rem);font-weight:800;letter-spacing:.28em;text-transform:uppercase;margin:0 0 12px;animation:riseIn .8s .15s both}
+    .welcome-logo{font-size:clamp(3rem,12vw,6rem);font-weight:1000;letter-spacing:.09em;background:linear-gradient(90deg,var(--cyan),#fff,var(--pink),var(--yellow),var(--cyan));background-size:250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2s linear infinite,hover 2s ease-in-out infinite}
+    .welcome p{color:#ded6f4;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(.78rem,2.5vw,1rem);margin:15px 0 0;animation:riseIn .8s .45s both}
+    .welcome-line{height:3px;width:min(240px,65vw);margin:24px auto 0;border-radius:9px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));transform-origin:left;animation:lineGrow 1.2s .5s both}
+    .welcome-spark{position:absolute;font-size:1.5rem;animation:twinkle 1.4s ease-in-out infinite alternate}
+    .welcome-spark.one{top:25%;left:22%}.welcome-spark.two{top:30%;right:22%;animation-delay:.4s}.welcome-spark.three{bottom:25%;left:28%;animation-delay:.7s}
+    @keyframes pop{from{opacity:0;transform:translateY(28px) scale(.88)}to{opacity:1;transform:none}}@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes shine{to{background-position:250% center}}@keyframes hover{50%{transform:translateY(-8px)}}@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes twinkle{from{opacity:.25;transform:scale(.7) rotate(-15deg)}to{opacity:1;transform:scale(1.25) rotate(15deg)}}@keyframes fadeAway{to{opacity:0;visibility:hidden}}
+    .wrap{width:min(1120px,92%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}.brand{font-size:1.5rem;font-weight:1000;letter-spacing:.12em;text-decoration:none;color:white}.brand span{color:var(--cyan)}.nav small{color:var(--muted)}
+    .hero{text-align:center;padding:54px 0 38px}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:#e7defe;background:rgba(255,255,255,.04);font-size:.8rem}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+    h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;margin:22px 0 14px;letter-spacing:-.055em}.gradient{background:linear-gradient(90deg,var(--cyan),#a58bff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:1.05rem;line-height:1.7}
+    .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px auto 26px;max-width:850px}.choice{position:relative;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:24px;padding:26px;background:linear-gradient(135deg,rgba(146,112,255,.22),rgba(255,79,163,.1));color:white;box-shadow:var(--shadow);transition:.25s}.choice:nth-child(2){background:linear-gradient(135deg,rgba(255,79,163,.2),rgba(255,214,107,.08))}.choice:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.35)}.choice .icon{font-size:2.2rem}.choice h2{margin:14px 0 6px;font-size:1.35rem}.choice p{color:var(--muted);margin:0 0 20px;line-height:1.5}.pill{display:inline-flex;padding:9px 14px;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--pink));font-size:.85rem;font-weight:800}
+    .tool{max-width:850px;margin:22px auto 70px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(34,25,60,.96),rgba(18,13,35,.96));box-shadow:var(--shadow)}
+    .tool-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.tool h2{margin:0;font-size:1.6rem}.back{background:transparent;border:1px solid var(--line);color:#eee;border-radius:99px;padding:9px 14px}.hint{color:var(--muted);line-height:1.6}
+    .url-row{display:flex;gap:10px;margin:20px 0 12px}.url-row input{min-width:0;flex:1;background:#0d091b;border:1px solid var(--line);border-radius:14px;padding:16px;color:white;outline:none}.url-row input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(57,230,224,.1)}
+    .btn{border:0;border-radius:14px;padding:14px 19px;color:#130d25;font-weight:900;background:linear-gradient(100deg,var(--cyan),#a7f7dc);transition:.2s}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:linear-gradient(100deg,#b89cff,var(--pink));color:white}.btn.ghost{background:transparent;color:white;border:1px solid var(--line)}
+    .notice{border:1px solid rgba(255,214,107,.28);background:rgba(255,214,107,.07);color:#f8e7b6;border-radius:14px;padding:13px 15px;font-size:.9rem;line-height:1.55;margin-top:16px}
+    .options{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.option{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.035)}.option strong{display:block;margin-bottom:7px}.option small{display:block;color:var(--muted);line-height:1.45;min-height:40px}.option button{width:100%;margin-top:12px}
+    .tag{font-size:.7rem;color:#170e29;background:var(--yellow);border-radius:99px;padding:4px 8px;font-weight:900;display:inline-block;margin-left:5px}
+    .adbox{margin-top:18px;border:1px dashed rgba(255,255,255,.25);border-radius:16px;padding:18px;text-align:center;color:var(--muted);background:rgba(255,255,255,.025)}.adbox b{color:white}.adbox p{font-size:.84rem;line-height:1.5;margin:8px auto;max-width:550px}
+    .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:55px 0}.info{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.035)}.info .emoji{font-size:1.6rem}.info h3{margin:10px 0 6px}.info p{color:var(--muted);font-size:.9rem;line-height:1.55;margin:0}
+    footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.links{display:flex;gap:16px;flex-wrap:wrap}.links a{color:#d8cfff;text-decoration:none}.links a:hover{text-decoration:underline}
+
+    .policy-section{margin:12px auto 55px}
+    .policy-heading{text-align:center;margin:0 auto 24px;max-width:720px}
+    .policy-heading h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:14px 0 8px}
+    .policy-heading p{color:var(--muted);line-height:1.6;margin:0}
+    .policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .policy-card{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(135deg,rgba(146,112,255,.13),rgba(255,79,163,.07))}
+    .policy-card h3{margin:0 0 8px;font-size:1.12rem}
+    .policy-card p{color:var(--muted);line-height:1.55;margin:0 0 16px;font-size:.92rem}
+    .policy-card button{width:100%}
+    .contact-section{margin:0 auto 55px}.contact-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,4vw,34px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,rgba(57,230,224,.10),rgba(146,112,255,.16),rgba(255,79,163,.10));box-shadow:var(--shadow)}.contact-card h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:15px 0 8px}.contact-card p{color:var(--muted);margin:0 0 12px}.contact-number{font-size:1.2rem;letter-spacing:.04em}.contact-actions{display:flex;gap:10px;flex-wrap:wrap}.contact-actions a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px}.modal-card{width:min(650px,100%);max-height:80vh;overflow:auto;background:#1a1330;border:1px solid var(--line);border-radius:20px;padding:24px}.modal-card h2{margin-top:0}.modal-card p{color:var(--muted);line-height:1.65}.close{float:right}
+    @media(max-width:700px){.contact-card{align-items:flex-start;flex-direction:column}.contact-actions{width:100%}.contact-actions a,.contact-actions button{flex:1}.choice-grid,.info-grid,.options{grid-template-columns:1fr};.policy-grid{grid-template-columns:1fr}.url-row{flex-direction:column}.hero{padding-top:34px}.option small{min-height:0}.nav small{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="welcome" id="welcome" aria-label="Welcome to Savoraq">
+    <span class="welcome-spark one" aria-hidden="true">✦</span>
+    <span class="welcome-spark two" aria-hidden="true">✧</span>
+    <span class="welcome-spark three" aria-hidden="true">✦</span>
+    <div class="welcome-inner">
+      <div class="welcome-kicker">WELCOME TO</div>
+      <div class="welcome-logo">SAVORAQ</div>
+      <p>Your media, your way</p>
+      <div class="welcome-line"></div>
+    </div>
+  </div>
+
+  <header class="wrap nav">
+    <a class="brand" href="#" aria-label="Savoraq home">SAVO<span>RAQ</span></a>
+    <small>Simple • Colorful • Mobile friendly</small>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow"><i class="dot"></i> YOUR MEDIA TOOLKIT</span>
+      <h1>Save what matters.<br><span class="gradient">Your media, your way.</span></h1>
+      <p>Choose a platform to get started. Savoraq is designed to help you manage and save media you own or have permission to download.</p>
+    </section>
+
+    <section class="choice-grid" id="choices" aria-label="Choose a platform">
+      <button class="choice" onclick="openTool('TikTok')" type="button">
+        <div class="icon">♪</div><h2>TikTok Video</h2><p>Open the TikTok media toolkit for content you own or are authorized to save.</p><span class="pill">Open TikTok tool →</span>
+      </button>
+      <button class="choice" onclick="openTool('Instagram')" type="button">
+        <div class="icon">◎</div><h2>Instagram Media</h2><p>Work with your own or authorized Reels, videos and photos.</p><span class="pill">Open Instagram tool →</span>
+      </button>
+    </section>
+
+    <section class="tool hidden" id="tool">
+      <div class="tool-head"><h2 id="toolTitle">Media toolkit</h2><button class="back" onclick="goBack()" type="button">← Back</button></div>
+      <p class="hint">Paste a link to content you own or have permission to download. This demo page does not extract media from TikTok or Instagram links by itself.</p>
+      <div class="url-row">
+        <input id="mediaUrl" type="url" placeholder="Paste your public media URL here…" autocomplete="url" aria-label="Media URL">
+        <button class="btn" onclick="checkLink()" type="button">Continue</button>
+      </div>
+      <div id="feedback" class="notice" role="status">For now, this page is the complete visual interface. Social-platform link processing requires a permitted backend/API and cannot run from GitHub Pages alone.</div>
+      <div class="options">
+        <div class="option"><strong>Normal video</strong><small>Download an authorized direct media file.</small><button class="btn ghost" onclick="directDownload('video')" type="button">Choose normal</button></div>
+        <div class="option"><strong>HD video <span class="tag">WATCH AD</span></strong><small>HD is available only when the source provides it. Rewarded-ad integration is not active yet.</small><button class="btn secondary" onclick="showAdInfo()" type="button">Unlock HD</button></div>
+        <div class="option"><strong>MP3 audio</strong><small>Audio extraction needs a permitted processing service and rights to the content.</small><button class="btn ghost" onclick="showServiceInfo()" type="button">Choose MP3</button></div>
+      </div>
+      <div class="options">
+        <div class="option"><strong>Photo</strong><small>Save an authorized direct image file.</small><button class="btn ghost" onclick="directDownload('photo')" type="button">Choose photo</button></div>
+        <div class="option"><strong>HD photo <span class="tag">WATCH AD</span></strong><small>Enhancement needs an image-processing service. Rewarded-ad integration is not active yet.</small><button class="btn secondary" onclick="showAdInfo()" type="button">Unlock HD</button></div>
+        <div class="option"><strong>My media</strong><small>For files stored on your device, use the file picker below.</small><button class="btn ghost" onclick="document.getElementById('filePick').click()" type="button">Select a file</button><input id="filePick" class="hidden" type="file" accept="video/*,image/*,audio/*" onchange="localFile(this)"></div>
+      </div>
+      <div class="adbox"><b>Advertisement space</b><p>A real rewarded ad must be supplied by an approved ad network and verified before unlocking HD. This placeholder does not show ads or generate revenue.</p></div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info"><div class="emoji">✨</div><h3>Easy to use</h3><p>A clean experience designed for phones, tablets and desktop screens.</p></article>
+      <article class="info"><div class="emoji">🔒</div><h3>Respect privacy</h3><p>Do not submit private links, passwords, or content you do not have permission to use.</p></article>
+      <article class="info"><div class="emoji">⚡</div><h3>Honest features</h3><p>We only show working download and quality options when a supported service is connected.</p></article>
+    </section>
+  </main>
+
+
+  <section class="wrap policy-section" id="about-policies">
+    <div class="policy-heading">
+      <span class="eyebrow"><i class="dot"></i> IMPORTANT INFORMATION</span>
+      <h2>About &amp; <span class="gradient">Policies</span></h2>
+      <p>Learn about Savoraq, how information is handled, and the rules that apply when using this website. Open any section below to read the full details.</p>
+    </div>
+    <div class="policy-grid">
+      <article class="policy-card">
+        <h3>About Savoraq</h3>
+        <p>Who we are, what this media toolkit is intended to do, and the current demo limitations.</p>
+        <button class="btn" type="button" onclick="showPolicy('About')">Read About</button>
+      </article>
+      <article class="policy-card">
+        <h3>Privacy Policy</h3>
+        <p>What information the demo handles, cookies and third-party services, and your privacy choices.</p>
+        <button class="btn" type="button" onclick="showPolicy('Privacy Policy')">Read Privacy Policy</button>
+      </article>
+      <article class="policy-card">
+        <h3>Terms &amp; Conditions</h3>
+        <p>Acceptable use, content permissions, service limitations, intellectual property, and user responsibilities.</p>
+        <button class="btn" type="button" onclick="showPolicy('Terms & Conditions')">Read Terms &amp; Conditions</button>
+      </article>
+      <article class="policy-card">
+        <h3>Disclaimer</h3>
+        <p>Important information about third-party platforms, availability, downloads, and the demo's current features.</p>
+        <button class="btn" type="button" onclick="showPolicy('Disclaimer')">Read Disclaimer</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap contact-section" id="contact">
+    <div class="contact-card">
+      <div>
+        <span class="eyebrow"><i class="dot"></i> WE'RE HERE TO HELP</span>
+        <h2>Contact <span class="gradient">Savoraq</span></h2>
+        <p>Questions or feedback? Reach us by phone or WhatsApp.</p>
+        <strong class="contact-number">0319 4402675</strong>
+      </div>
+      <div class="contact-actions">
+        <a class="btn" href="tel:+923194402675">Call us</a>
+        <a class="btn secondary" href="https://wa.me/923194402675" target="_blank" rel="noopener">WhatsApp us</a>
+        <button class="btn ghost" type="button" onclick="showPolicy('Contact')">Contact details</button>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap foot"><div><b style="color:white;letter-spacing:.12em">SAVORAQ</b><br>© <span id="year"></span> Savoraq. All rights reserved.</div><nav class="links"><a href="#" onclick="showPolicy('About');return false">About</a><a href="#" onclick="showPolicy('Privacy Policy');return false">Privacy Policy</a><a href="#" onclick="showPolicy('Terms & Conditions');return false">Terms & Conditions</a><a href="#" onclick="showPolicy('Disclaimer');return false">Disclaimer</a><a href="#contact">Contact</a></nav></div></footer>
+
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card"><button class="back close" onclick="closeModal()" type="button">Close ✕</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div>
+  </div>
+
+  <script>
+    let selectedPlatform = '';
+    const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+    window.addEventListener('load', () => setTimeout(() => $('welcome').classList.add('hidden'), 4500));
+
+    function openTool(platform){
+      selectedPlatform = platform;
+      $('toolTitle').textContent = platform === 'TikTok' ? 'TikTok video toolkit' : 'Instagram media toolkit';
+      $('choices').classList.add('hidden');
+      $('tool').classList.remove('hidden');
+      $('feedback').textContent = 'Paste a link to your own or authorized content. Social-platform extraction is not connected in this demo.';
+      $('tool').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function goBack(){
+      $('tool').classList.add('hidden');$('choices').classList.remove('hidden');
+      $('choices').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function checkLink(){
+      const value = $('mediaUrl').value.trim();
+      if(!value){$('feedback').textContent='Please paste a URL first.';return;}
+      try{
+        const u = new URL(value);
+        if(!['http:','https:'].includes(u.protocol)) throw new Error();
+      }catch(e){$('feedback').textContent='Please enter a valid URL beginning with https://';return;}
+      $('feedback').textContent='Link received. This static GitHub Pages version cannot fetch or extract TikTok/Instagram media. Connect a permitted backend/API before enabling social-link downloads.';
+    }
+    function directDownload(kind){
+      const value = $('mediaUrl').value.trim();
+      if(!value){$('feedback').textContent='Pehle media URL paste karein.';return;}
+      let u;try{u=new URL(value);if(!['http:','https:'].includes(u.protocol))throw 0;}catch(e){$('feedback').textContent='Valid https:// URL enter karein.';return;}
+      $('feedback').textContent='A direct file URL may download only if the host allows it and the file is authorized. This browser demo cannot guarantee cross-site downloads. Social post URLs are not direct media-file URLs.';
+    }
+    function showAdInfo(){
+      showModal('Rewarded ads','The HD button is shown as a design placeholder. To unlock HD after an ad, Savoraq needs an approved rewarded-ad provider, server-side ad verification, and a connected HD processing service. Do not treat a button click as a completed ad view.');
+    }
+    function showServiceInfo(){
+      showModal('MP3 processing','MP3 conversion requires a permitted audio-processing service and permission to use the source audio. This GitHub Pages-only version does not convert social media links.');
+    }
+    function localFile(input){
+      if(!input.files || !input.files[0]) return;
+      const f=input.files[0];
+      showModal('File selected',`Selected: <b>${escapeHtml(f.name)}</b><p>Your file stays on this device in this demo. No upload or conversion has occurred.</p>`);
+    }
+    function showPolicy(which){
+      const copy={
+        'About':`<p><b>Savoraq</b> is a media-toolkit project intended to help people manage media they own or are authorized to download, convert, or enhance. The current website is a static demonstration. TikTok/Instagram link extraction, video conversion, photo enhancement, account registration, and advertising are not active unless clearly enabled through properly authorized third-party services.</p><p>We aim to keep the service simple, transparent, and respectful of creators' rights and user privacy.</p>`,
+        'Privacy Policy':`<p><b>Effective date: 15 December 2026</b></p>
+          <p><b>1. Information we collect</b><br>The current static Savoraq demo does not have a Savoraq account system or its own server-side form. A URL pasted into the demo is not sent to a Savoraq backend. A file selected with the device file picker is only selected locally in your browser; this demo does not upload it.</p>
+          <p><b>2. Third-party services</b><br>When you follow external links or, in the future, use hosting, analytics, advertising, media-processing, or rewarded-ad services, those providers may collect information under their own privacy policies. No third-party advertising or analytics service is currently integrated in this demo.</p>
+          <p><b>3. Cookies and advertising</b><br>This demo does not intentionally set advertising cookies. If advertising or analytics is added later, this policy must be updated to identify the providers, explain cookies or similar technologies, and provide any legally required consent choices. A rewarded advertisement must be verified by the ad provider before an advertised feature is unlocked.</p>
+          <p><b>4. How information may be used</b><br>If backend features are introduced, information should only be used to operate, secure, troubleshoot, and improve the service, respond to support requests, prevent abuse, and meet legal obligations.</p>
+          <p><b>5. Data sharing and retention</b><br>The current demo does not maintain a Savoraq user database. If future features require processing or storage, the site must explain what is stored, the purpose, who receives it, and how long it is retained before those features launch.</p>
+          <p><b>6. Children's privacy</b><br>Savoraq is not intended for children under 13, or the higher minimum age required by local law. Do not submit children's personal information.</p>
+          <p><b>7. Security</b><br>No internet service can guarantee absolute security. Do not send passwords, private account links, identity documents, or sensitive personal information through Savoraq.</p>
+          <p><b>8. Your choices and contact</b><br>You can choose not to use the service or share information. For privacy questions, contact us at <a href="tel:+923194402675">0319 4402675</a> or <a href="https://wa.me/923194402675" target="_blank" rel="noopener">WhatsApp Savoraq</a>.</p>
+          <p><b>9. Changes</b><br>We may update this policy when the website's features or legal requirements change. The effective date above will be updated when a revised policy is published.</p>`,
+        'Terms & Conditions':`<p><b>Effective date: 15 December 2026</b></p>
+          <p><b>1. Acceptance</b><br>By using Savoraq, you agree to these terms. If you do not agree, do not use the website.</p>
+          <p><b>2. Authorized content only</b><br>You may use Savoraq only with media you own or have clear permission and legal rights to download, copy, convert, or enhance. You are responsible for checking copyright, licenses, creator permissions, and applicable laws before using any media.</p>
+          <p><b>3. Platform rules</b><br>You must follow TikTok, Instagram, and other relevant platforms' terms and technical restrictions. Savoraq does not authorize access to private accounts or private content, bypassing access controls, removing rights-management protections, or evading platform restrictions.</p>
+          <p><b>4. Prohibited use</b><br>Do not use Savoraq to infringe copyright or privacy, harass anyone, redistribute content without permission, impersonate others, spread malware, interfere with the website, or violate any law.</p>
+          <p><b>5. Features and availability</b><br>The current site is a static demo. Social media link extraction, watermark removal, HD processing, MP3 conversion, and actual rewarded advertisements are not active or guaranteed. Features may require compatible third-party services, permissions, and approval. We may change, suspend, or remove features.</p>
+          <p><b>6. Advertisements and paid features</b><br>Any future ad-supported feature will be subject to the ad provider's rules. A user must not be asked to click an ad or interact fraudulently. An advertised unlock may only occur after the provider confirms a valid completed rewarded ad. Prices or paid features, if introduced, will be disclosed before purchase.</p>
+          <p><b>7. No warranties</b><br>The website is provided “as is” and “as available”. We do not guarantee uninterrupted service, compatibility, download quality, file availability, or that a third-party platform will permit a requested action.</p>
+          <p><b>8. Limitation of liability</b><br>To the extent permitted by applicable law, Savoraq is not responsible for losses arising from unauthorized use, third-party services, user-provided links or files, service interruptions, or misuse of downloaded content.</p>
+          <p><b>9. Changes and termination</b><br>We may update these terms or restrict access where necessary to protect users, comply with law, or prevent misuse. Continued use after an update means you accept the revised terms.</p>
+          <p><b>10. Contact</b><br>Questions about these terms: <a href="tel:+923194402675">0319 4402675</a> or <a href="https://wa.me/923194402675" target="_blank" rel="noopener">WhatsApp Savoraq</a>.</p>`,
+        'Disclaimer':`<p>Savoraq is an independent project and is not affiliated with, endorsed by, or sponsored by TikTok, Instagram, Meta, or ByteDance.</p><p>All third-party names and logos belong to their respective owners. Users are responsible for ensuring they have the rights and permissions needed to save or process any media.</p><p>The current website is a static interface demo. It does not currently fetch or download media from TikTok or Instagram links, remove watermarks, convert social-media videos to MP3, enhance image/video quality, or serve rewarded advertisements. Do not rely on the displayed options as proof that those services are live.</p>`,
+        'Contact':`<p>Have a question, found a problem, or want to contact the Savoraq team?</p><p><b>Phone:</b> <a href="tel:+923194402675">0319 4402675</a></p><p><b>WhatsApp:</b> <a href="https://wa.me/923194402675" target="_blank" rel="noopener">Chat with Savoraq on WhatsApp</a></p><p>When contacting us, please do not send passwords, verification codes, or private account information.</p>`
+      };
+      showModal(which,copy[which] || '<p>Information is not available.</p>');
+    }
+    function showModal(title,body){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modal').classList.remove('hidden');}
+    function closeModal(){$('modal').classList.add('hidden');}
+    function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  </script>
+</body>
+</html>
